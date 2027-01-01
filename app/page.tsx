@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BrandLogo } from "@/components/BrandLogo";
 import { LandingCtas } from "@/components/LandingCtas";
 import { CalendarRange, Home, PenLine, Sparkles } from "lucide-react";
+import { MsIcon } from "@/components/MsIcon";
 
 export const metadata: Metadata = {
   title: "Skyline — Read the skyline. Run the meeting. | QuadReal President's Desk",
@@ -60,6 +61,10 @@ export default function LandingPage() {
             <p className="sub">Skyline puts your whole board on one desk: the decision that matters today, the mail and meetings behind it, and briefs and remarks drafted from your real Microsoft 365 — powered by your own AI key. Connect two things, then you&rsquo;re in.</p>
             <LandingCtas primaryLabel="Open Skyline" />
             <p className="lp-device">No Google services. No simulated &ldquo;connected&rdquo; data — the sample preview is always labelled as a sample.</p>
+            <div aria-label="Connected Microsoft 365 apps" style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20, alignItems: "center" }}>
+              <MsIcon name="outlook" size={38} /><MsIcon name="calendar" size={38} /><MsIcon name="onedrive" size={38} /><MsIcon name="teams" size={38} /><MsIcon name="todo" size={38} /><MsIcon name="word" size={38} /><MsIcon name="excel" size={38} /><MsIcon name="powerpoint" size={38} /><MsIcon name="sharepoint" size={38} /><MsIcon name="microsoft365" size={38} />
+              <span style={{ color: "var(--mut)", fontSize: 14 }}>Outlook · Calendar · OneDrive · Teams · To Do · Word · Excel · PowerPoint · SharePoint</span>
+            </div>
           </div>
         </section>
 

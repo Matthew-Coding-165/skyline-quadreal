@@ -19,6 +19,7 @@ Skyline is the President&rsquo;s Desk for the **President of QuadReal Property G
 | **Focus** | 15 / 25 / 45 / 90-minute protected blocks with a session log. No streak shaming. |
 | **Library** | Saved briefings (searchable) + Office files. |
 | **Connectors** | **Microsoft 365 hub** (expandable): every Graph API + scope, copyable Redirect URI, 5-step Entra wizard, Continue with Microsoft, Sync now, Disconnect. Plus the AI-key section. Roadmap: SharePoint content search, Teams messages, Outlook-draft send. |
+| **Mail / Calendar / Files / To Do** | Dedicated Microsoft 365 tabs with the real Outlook, Calendar, OneDrive, Teams and To Do app icons — live synced lists (sample-labelled in preview), per-file Word/Excel/PowerPoint icons, one-tap Sync and Open-in-Microsoft links. |
 | **Settings** | **You** (name/title), **Look** (Boardroom Brass, Ink & Cream, Harbour Slate, Midnight Line themes), **Usage & keys** (no billing — internal tool; daily Ask/Drafts meters), **Data** (export JSON / delete account). |
 
 ### Connection-first flow (Microsoft, start to finish)

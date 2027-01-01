@@ -1,22 +1,26 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Building2, CalendarDays, CalendarRange, Check, FileText, Mail, RefreshCw, Zap } from "lucide-react";
+import { ArrowRight, Building2, CalendarRange, Check, RefreshCw, Zap } from "lucide-react";
 import { api, useApp } from "./AppProvider";
 import { Tabs, TabPanel } from "./Tabs";
+import { MsIcon, fileAppIcon } from "./MsIcon";
 import { prettyDate, todayKey } from "@/lib/format";
 import type { ConnItem } from "@/lib/types";
 
-function List({ title, icon, items, empty }: { title: string; icon: React.ReactNode; items: ConnItem[]; empty: string }) {
+function List({ title, icon, items, empty, fileKind = false }: { title: string; icon: React.ReactNode; items: ConnItem[]; empty: string; fileKind?: boolean }) {
   return (
     <section className="card" aria-label={title}>
       <h3 style={{ marginTop: 0, display: "flex", gap: 8, alignItems: "center", color: "var(--accent2)" }}>{icon}{title}</h3>
       {items.length === 0 ? <p className="hint">{empty}</p> : (
         <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
           {items.map((it, i) => (
-            <li key={i} style={{ borderBottom: i < items.length - 1 ? "1px solid var(--line)" : undefined, paddingBottom: 10 }}>
-              {it.href ? <a href={it.href} target="_blank" rel="noreferrer" style={{ fontWeight: 700, textDecoration: "none" }}>{it.title}</a> : <span style={{ fontWeight: 700 }}>{it.title}</span>}
-              {it.meta && <div className="hint">{it.meta}</div>}
+            <li key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start", borderBottom: i < items.length - 1 ? "1px solid rgba(255,255,255,.09)" : undefined, paddingBottom: 10 }}>
+              {fileKind ? <MsIcon name={fileAppIcon(it.title)} size={30} /> : null}
+              <span style={{ flex: 1, minWidth: 0 }}>
+                {it.href ? <a href={it.href} target="_blank" rel="noreferrer" style={{ fontWeight: 700, textDecoration: "none" }}>{it.title}</a> : <span style={{ fontWeight: 700 }}>{it.title}</span>}
+                {it.meta && <div className="hint">{it.meta}</div>}
+              </span>
             </li>
           ))}
         </ul>
@@ -87,9 +91,9 @@ export function DashboardClient() {
           {!user?.isDemo && <button type="button" className="btn ghost small" disabled={busy} onClick={sync}><RefreshCw size={16} /> {busy ? "Syncing…" : "Sync Microsoft 365"}</button>}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 16 }}>
-          <List title="Outlook — recent mail" icon={<Mail size={19} />} items={c?.mail || []} empty="No mail synced yet." />
-          <List title="Calendar — next 7 days" icon={<CalendarDays size={19} />} items={c?.calendar || []} empty="No events synced yet." />
-          <List title="OneDrive / SharePoint — recent files" icon={<FileText size={19} />} items={c?.files || []} empty="No files synced yet." />
+          <List title="Outlook — recent mail" icon={<MsIcon name="outlook" size={26} />} items={c?.mail || []} empty="No mail synced yet." />
+          <List title="Calendar — next 7 days" icon={<MsIcon name="calendar" size={26} />} items={c?.calendar || []} empty="No events synced yet." />
+          <List title="OneDrive / SharePoint — recent files" icon={<MsIcon name="onedrive" size={26} />} items={c?.files || []} empty="No files synced yet." fileKind />
         </div>
       </TabPanel>
     </main>

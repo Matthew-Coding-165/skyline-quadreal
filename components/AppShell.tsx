@@ -7,6 +7,7 @@ import { useApp } from "./AppProvider";
 import { BrandLogo } from "./BrandLogo";
 import { ConnectGate } from "./ConnectGate";
 import { InstallAppButton } from "./InstallAppButton";
+import { MsIcon, type MsApp } from "./MsIcon";
 import { initials } from "@/lib/format";
 
 const CORE = [
@@ -20,6 +21,12 @@ const CORE = [
 const EXTRA = [
   { href: "/app/connectors", label: "Connectors", icon: Plug },
   { href: "/app/settings", label: "Settings", icon: SettingsIcon },
+];
+const OFFICE: { href: string; label: string; app: MsApp }[] = [
+  { href: "/app/mail", label: "Mail · Outlook", app: "outlook" },
+  { href: "/app/calendar", label: "Calendar", app: "calendar" },
+  { href: "/app/files", label: "Files · OneDrive", app: "onedrive" },
+  { href: "/app/todo", label: "To Do", app: "todo" },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -63,7 +70,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {CORE.map((i) => { const Icon = i.icon; return <Link key={i.href} href={i.href} style={linkCls(i.href)}><Icon size={19} />{i.label}</Link>; })}
         </nav>
         
-        <nav style={{ display: "grid", gap: 4 }} aria-label="Account">
+        <p style={{ margin: "20px 6px 6px", fontSize: 10.5, fontWeight: 800, letterSpacing: ".16em", color: "var(--mut)" }}>MICROSOFT 365</p>
+        <nav style={{ display: "grid", gap: 4 }} aria-label="Microsoft 365">
+          {OFFICE.map((i) => <Link key={i.href} href={i.href} style={linkCls(i.href)}><MsIcon name={i.app} size={22} />{i.label}</Link>)}
+        </nav>
+        <nav style={{ display: "grid", gap: 4, marginTop: 14 }} aria-label="Account">
           {EXTRA.map((i) => { const Icon = i.icon; return <Link key={i.href} href={i.href} style={linkCls(i.href)}><Icon size={19} />{i.label}</Link>; })}
         </nav>
         <div style={{ marginTop: 22, borderTop: "1px solid var(--line)", paddingTop: 14 }}>
@@ -87,7 +98,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
             {menuOpen && (
               <div role="menu" style={{ position: "absolute", right: 0, top: 48, background: "rgba(12,17,30,.92)", backdropFilter: "blur(22px)", border: "1px solid rgba(255,255,255,.16)", borderRadius: 18, padding: 8, minWidth: 220, boxShadow: "0 20px 50px rgba(0,0,0,.55)" }}>
-                {[...EXTRA].map((i) => { const Icon = i.icon; return <Link key={i.href} role="menuitem" href={i.href} onClick={() => setMenuOpen(false)} style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 12px", borderRadius: 10, textDecoration: "none", fontWeight: 700, color: "var(--ink)", minHeight: 44 }}><Icon size={18} />{i.label}</Link>; })}
+                {OFFICE.map((i) => <Link key={i.href} role="menuitem" href={i.href} onClick={() => setMenuOpen(false)} style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 12px", borderRadius: 10, textDecoration: "none", fontWeight: 700, color: "var(--ink)", minHeight: 44 }}><MsIcon name={i.app} size={22} />{i.label}</Link>)}
+                {EXTRA.map((i) => { const Icon = i.icon; return <Link key={i.href} role="menuitem" href={i.href} onClick={() => setMenuOpen(false)} style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 12px", borderRadius: 10, textDecoration: "none", fontWeight: 700, color: "var(--ink)", minHeight: 44 }}><Icon size={18} />{i.label}</Link>; })}
                 <a role="menuitem" href="/api/auth/logout" style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 12px", borderRadius: 10, textDecoration: "none", fontWeight: 700, color: "var(--ink)", minHeight: 44 }}><LogOut size={18} />Sign out</a>
               </div>
             )}

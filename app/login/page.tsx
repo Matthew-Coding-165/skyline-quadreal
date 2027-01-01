@@ -3,6 +3,7 @@ import { Suspense, useEffect, useState } from "react";
 import { Mail } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { MicrosoftSetupModal } from "@/components/MicrosoftSetupModal";
+import { MsIcon } from "@/components/MsIcon";
 
 function friendlyError(code: string): string {
   const c = code.toLowerCase();
@@ -51,6 +52,11 @@ function LoginInner() {
           </p>
         )}
         <hr style={{ borderColor: "var(--line)", margin: "22px 0" }} />
+        <div aria-hidden style={{ display: "flex", gap: 10, justifyContent: "center", margin: "18px 0 4px" }}>
+          <MsIcon name="outlook" size={34} /><MsIcon name="calendar" size={34} /><MsIcon name="onedrive" size={34} /><MsIcon name="teams" size={34} /><MsIcon name="todo" size={34} /><MsIcon name="word" size={34} /><MsIcon name="excel" size={34} /><MsIcon name="powerpoint" size={34} />
+        </div>
+        <p className="hint" style={{ textAlign: "center", marginTop: 4 }}>Outlook · Calendar · OneDrive · Teams · To Do · Word · Excel · PowerPoint</p>
+        <hr style={{ borderColor: "rgba(255,255,255,.12)", margin: "18px 0" }} />
         <p className="hint">Just looking around?</p>
         <a className="btn ghost" href="/api/auth/demo" style={{ width: "100%", justifyContent: "center" }}>Preview the sample workspace (not connected)</a>
         <p className="hint" style={{ marginTop: 8 }}>Sample mode is banner-labelled on every page and never pretends your tools are connected.</p>
