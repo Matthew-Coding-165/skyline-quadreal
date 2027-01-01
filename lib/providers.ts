@@ -6,7 +6,7 @@ export const MICROSOFT_PROVIDER: Provider = {
   id: "microsoft",
   name: "Microsoft 365",
   auth: "OAuth 2.0 · Microsoft Entra ID · Microsoft Graph (read-only)",
-  blurb: "Outlook mail, Calendar, OneDrive & SharePoint files, Microsoft To Do, and Teams profile — read-only, delegated to your QuadReal account. Disconnect any time.",
+  blurb: "Outlook mail, Calendar, OneDrive & SharePoint files, Microsoft To Do, and Teams profile — read-only, delegated to the account you sign in with. Personal accounts need no employer approval; work tenants may require IT admin consent. Disconnect any time.",
   apis: [
     { name: "Outlook Mail", scope: "Mail.Read", blurb: "Recent inbox → Today briefing and Ask context." },
     { name: "Calendar", scope: "Calendars.Read", blurb: "Upcoming meetings and holds for the next 7 days." },

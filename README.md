@@ -1,6 +1,6 @@
 # Skyline — Read the skyline. Run the meeting.
 
-**Use it right now, no install:** [open the live app](https://viewing-caught-electro-treo.trycloudflare.com/login) · [public page](https://matthew-coding-165.github.io/skyline-quadreal/) · [GitHub repo](https://github.com/Matthew-Coding-165/skyline-quadreal)
+**On his computer (24/7, taskbar):** run `./scripts/install-autostart-macos.sh` (Mac) or `scripts\install-autostart-windows.ps1` (Windows), then open http://localhost:3100 · [public page](https://matthew-coding-165.github.io/skyline-quadreal/) · [GitHub repo](https://github.com/Matthew-Coding-165/skyline-quadreal) · tunnel demo: https://viewing-caught-electro-treo.trycloudflare.com/login
 
 Skyline is the President&rsquo;s Desk for the **President of QuadReal Property Group** — an editorial, board-paper style workspace (warm paper, ink, brass, serif headlines) built **Microsoft-only**. There are deliberately **no Google services, scopes, variables or sign-ins anywhere in this app.**
 
@@ -41,14 +41,37 @@ npm run typecheck
 
 Open http://localhost:3000 → **Open in your browser** → `/login`. No config needed to look around: *Preview the sample workspace (not connected)* gives the labelled sample (demo AI, sample Office data). A real account needs both the Entra app (below) and an AI key; until then the app shows only the two-step gate.
 
+## Run it on his computer, 24/7, in the taskbar — no employer approval
+
+Skyline is a **local-first web app**: it runs on his own Mac/PC at `http://localhost:3100`, starts automatically at logon, restarts if it crashes, and lives in the taskbar/Dock as an installed app window. No server, no tunnel and **no QuadReal IT approval** are involved — Microsoft sign-in uses an app registration under **his own personal Microsoft account** (free, instant consent), and everything (keys, tokens, decisions, briefings) stays in `data/store.json` on that computer.
+
+**Mac (one command, then pin it):**
+
+```bash
+./scripts/install-autostart-macos.sh   # builds if needed, installs launchd KeepAlive service
+open http://localhost:3100             # Chrome/Edge: Install app  ·  Safari: File -> Add to Dock
+```
+
+**Windows (one command, then pin it):**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install-autostart-windows.ps1
+# creates: "Skyline 24x7" logon task (auto-restart) + Skyline app shortcuts
+# (Start menu + Desktop) -> right-click the Desktop one -> Pin to taskbar
+```
+
+Manual either way: `scripts/start-local.sh` (Mac/Linux) or `scripts\start-local.cmd` (Windows), then open `http://localhost:3100` and use the app&rsquo;s **Install app** button — Edge/Chrome pin it to the taskbar/Dock as its own window. Stop the Mac service with `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.skyline.quadreal.plist`; on Windows remove the `Skyline 24x7` scheduled task.
+
+**No employer approval, honestly:** registering the app under a personal Microsoft account and signing in with it needs nobody&rsquo;s permission — personal consent is instant. Choosing his **QuadReal work** account instead also works, but some tenants require a one-time IT admin consent before Mail/Files scopes unlock; that policy belongs to the tenant and Skyline cannot (and should not) bypass it. The wizard defaults to the personal route for exactly this reason.
+
 ## Microsoft 365 setup (about 5 minutes, 5 tiny steps)
 
 **In the app:** gate step 1, Connectors → **Set up Microsoft 365**, or `/login` → **Set up Microsoft 365** opens the wizard. One thing at a time, copy buttons everywhere:
 
-1. **Open the Entra admin center** — https://entra.microsoft.com → Identity → Applications → **App registrations**.
-2. **Register the app** — **New registration** → Name `Skyline` → Supported account types: *Accounts in any organizational directory and personal Microsoft accounts* (or single-tenant for QuadReal only) → **Register**.
+1. **Open App registrations with his own personal Microsoft account** — https://portal.azure.com → **App registrations** (personal account = no employer approval; sign in with outlook.com/hotmail.com/your own).
+2. **Register the app** — **New registration** → Name `Skyline` → Supported account types: *Personal Microsoft accounts only* (recommended) → **Register**. (Work-account variant: a multi-tenant registration + possible IT admin consent — see step 4.)
 3. **Add the redirect address** — your app → **Authentication** → **Add a platform** → **Web** → paste the exact Redirect URI from the wizard (`https://your-domain/api/auth/microsoft/callback`; `http://localhost:3000/api/auth/microsoft/callback` locally) → **Configure**. Leave implicit-grant boxes unticked.
-4. **Add the permissions** — **API permissions** → **Add a permission** → **Microsoft Graph** → **Delegated permissions** → tick `User.Read`, `Mail.Read`, `Calendars.Read`, `Files.Read.All`, `Tasks.Read`, `Team.ReadBasic.All` → **Add permissions**. If your tenant requires it, click **Grant admin consent for …**.
+4. **Add the permissions** — **API permissions** → **Add a permission** → **Microsoft Graph** → **Delegated permissions** → tick `User.Read`, `Mail.Read`, `Calendars.Read`, `Files.Read.All`, `Tasks.Read`, `Team.ReadBasic.All` → **Add permissions**. Personal accounts consent instantly at sign-in (no approval exists to give). Only a work tenant may require **Grant admin consent** from IT.
 5. **Make the secret and paste the keys** — **Certificates & secrets** → **New client secret** → copy the **Value** (shown once). Copy the **Application (client) ID** from Overview. Paste both (+ tenant ID or `common`) into the wizard — it verifies them with Microsoft before saving, then you tap **Continue with Microsoft**.
 
 Env-var alternative: `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`, `MICROSOFT_TENANT_ID` (see `.env.example`). Redirect URI is always `${APP_URL}/api/auth/microsoft/callback`.

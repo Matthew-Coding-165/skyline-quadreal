@@ -33,7 +33,7 @@ export function ConnectGate() {
         <h2 id="gate-ms" style={{ marginTop: 0, display: "flex", gap: 10, alignItems: "center" }}>
           {msDone ? <CheckCircle2 color="var(--ok)" /> : <Circle />} 1 · Microsoft 365 — Outlook, Calendar, OneDrive/SharePoint, Teams, Tasks
         </h2>
-        <p className="hint">{msDone ? `Connected as ${user?.microsoftEmail}. Read-only.` : "Sign in with your QuadReal Microsoft 365 account (Entra ID). First time? The 5-step wizard registers the app for you."}</p>
+        <p className="hint">{msDone ? `Connected as ${user?.microsoftEmail}. Read-only.` : "Sign in with your own Microsoft account — personal account recommended (no employer approval). First time? The 5-step wizard registers the app for you."}</p>
         {!msDone && (
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             {cfg?.microsoftConfigured

@@ -41,7 +41,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main id="main" style={{ maxWidth: 620, margin: "0 auto", padding: "48px 18px" }}>
         <BrandLogo />
         <h1 style={{ color: "var(--accent2)" }}>Sign in to continue</h1>
-        <p style={{ lineHeight: 1.6 }}>Use your QuadReal Microsoft 365 account, or preview the clearly labelled sample workspace.</p>
+        <p style={{ lineHeight: 1.6 }}>Use your own Microsoft account (personal = no employer approval), or preview the clearly labelled sample workspace.</p>
         <p><a className="btn primary" href="/login">Go to sign-in</a></p>
       </main>
     );
