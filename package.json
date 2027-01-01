@@ -1,5 +1,5 @@
 {
-  "name": "quadreal-president-ai",
+  "name": "skyline-quadreal",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -25,5 +25,5 @@
     "playwright-core": "^1.66.1",
     "typescript": "^7.1.2"
   },
-  "description": "QuadReal President AI — executive briefing workspace for the President of QuadReal Property Group. Microsoft 365 + your AI API key. No Google services."
+  "description": "Skyline — executive briefing workspace for the President of QuadReal Property Group. Microsoft 365 + your AI API key. No Google services."
 }

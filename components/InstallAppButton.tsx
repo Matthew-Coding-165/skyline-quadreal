@@ -14,7 +14,7 @@ export function InstallAppButton({ compact = false }: { compact?: boolean }) {
       <button type="button" className="btn ghost small" onClick={onClick} aria-label="Install app">
         <Download size={17} />{compact ? "" : " Install app"}
       </button>
-      <Modal open={open} onClose={() => setOpen(false)} title="Install QuadReal President AI">
+      <Modal open={open} onClose={() => setOpen(false)} title="Install Skyline">
         <p className="hint">One tap where your browser supports it; otherwise:</p>
         <ol style={{ lineHeight: 1.8 }}>
           <li><strong>Chrome / Edge (desktop):</strong> address-bar install icon, or ⋮ → “Install app”.</li>

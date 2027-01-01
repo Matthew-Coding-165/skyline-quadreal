@@ -2,7 +2,7 @@ import { testAiKey } from "@/lib/ai";
 import { fail, json, readJson, setupAllowed } from "@/lib/http";
 import { updateStore } from "@/lib/store";
 
-/** Saves the AI API key server-side after a tiny live test request (same pattern as MindWick). */
+/** Saves the AI API key server-side after a tiny live test request . */
 export async function POST(req: Request) {
   if (!setupAllowed(req)) return fail("SETUP_LOCKED", "Setup is locked. Present the owner setup token.", 403);
   const b = await readJson(req);

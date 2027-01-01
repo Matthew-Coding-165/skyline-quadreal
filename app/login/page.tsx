@@ -31,11 +31,11 @@ function LoginInner() {
   }, []);
 
   return (
-    <main id="main" style={{ minHeight: "100vh", background: "linear-gradient(140deg,var(--deep),var(--accent2) 60%,var(--accent) 135%)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
+    <main id="main" style={{ minHeight: "100vh", background: "var(--bg)", borderTop: "6px solid var(--accent2)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
       <section className="card" style={{ maxWidth: 520, width: "100%", padding: 30 }} aria-labelledby="login-h">
         <BrandLogo />
         <h1 id="login-h" style={{ color: "var(--accent2)", margin: "18px 0 8px" }}>Sign in with Microsoft 365</h1>
-        <p className="hint" style={{ marginTop: 0 }}>QuadReal President AI is Microsoft-only. Connect your QuadReal account and — after the one-time setup — your AI API key, and the briefing workspace opens. No Google sign-in exists in this app.</p>
+        <p className="hint" style={{ marginTop: 0 }}>Skyline is Microsoft-only. Connect your QuadReal account and — after the one-time setup — your AI API key, and the briefing workspace opens. No Google sign-in exists in this app.</p>
         {error && <p className="errbox" role="alert">{error}</p>}
         {msConfigured === null && <p className="hint">Checking setup…</p>}
         {msConfigured && (

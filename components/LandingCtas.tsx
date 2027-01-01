@@ -17,7 +17,7 @@ function detectDevice(): string {
   return `Detected: ${os} · ${browser}. ${hint}`;
 }
 
-export function LandingCtas({ primaryLabel = "Open in your browser" }: { primaryLabel?: string }) {
+export function LandingCtas({ primaryLabel = "Open in your browser", dark = false }: { primaryLabel?: string; dark?: boolean }) {
   const { available, installed, promptInstall } = usePwaInstall();
   const [device, setDevice] = useState("");
   useEffect(() => { setDevice(detectDevice()); }, []);
@@ -25,14 +25,14 @@ export function LandingCtas({ primaryLabel = "Open in your browser" }: { primary
   return (
     <div>
       <div className="lp-ctas">
-        <a className="btn primary" href="/login" style={{ background: "#fff", color: "var(--accent2)" }}>{primaryLabel}</a>
+        <a className="btn primary" href="/login">{primaryLabel}</a>
         {!installed && (
-          <button type="button" className="btn ghost" onClick={install} style={{ background: "transparent", color: "#fff", borderColor: "rgba(255,255,255,.6)" }}>
+          <button type="button" className="btn ghost" onClick={install} style={dark ? { background: "transparent", color: "#F7F2E9", borderColor: "rgba(247,242,233,.6)" } : undefined}>
             <Download size={19} /> {available ? "Install app (one tap)" : "Download / Install app"}
           </button>
         )}
       </div>
-      {device && <p className="lp-device" role="status">{device}</p>}
+      {device && <p className="lp-device" role="status" style={dark ? { color: "rgba(247,242,233,.85)" } : undefined}>{device}</p>}
       <span id="install-fallback" style={{ display: "none" }} />
       <InstallAppButton />
     </div>

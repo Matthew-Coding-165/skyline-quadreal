@@ -6,7 +6,7 @@ import { AiSetupModal } from "./AiSetupModal";
 import { MicrosoftSetupModal } from "./MicrosoftSetupModal";
 import { BrandLogo } from "./BrandLogo";
 
-/** Same gate pattern as MindWick: a real account sees nothing until Microsoft 365 AND an AI key are connected. */
+/** a real account sees nothing until Microsoft 365 AND an AI key are connected. */
 export function ConnectGate() {
   const { data, reload } = useApp();
   const [msOpen, setMsOpen] = useState(false);

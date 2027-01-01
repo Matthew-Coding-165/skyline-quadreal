@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: quadreal-president-ai
+    name: skyline-quadreal
     runtime: docker
     plan: starter
     healthCheckPath: /api/health

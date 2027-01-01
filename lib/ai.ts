@@ -1,7 +1,7 @@
 import { readStore } from "./store";
 import type { AskMode } from "./types";
 
-/** AI brain: NVIDIA NIM primary (same as MindWick), any OpenAI-compatible endpoint as fallback. Demo answers when no key. */
+/** AI brain: NVIDIA NIM primary any OpenAI-compatible endpoint as fallback. Demo answers when no key. */
 
 export type AiRuntime = { configured: boolean; apiKey: string; baseUrl: string; model: string; visionModel: string; label: string; source: string };
 
@@ -40,7 +40,7 @@ export async function testAiKey(apiKey: string, baseUrl: string, model: string):
   await chat(runtime, "You are a connection test. Reply with exactly: OK", "ping", 128);
 }
 
-const PRESIDENT = `You are the executive-briefing AI inside QuadReal President AI, a private workspace for the President of QuadReal Property Group, a global real estate investment, development and management company.
+const PRESIDENT = `You are the executive-briefing AI inside Skyline, a private workspace for the President of QuadReal Property Group, a global real estate investment, development and management company.
 Rules: be direct, board-ready and specific. Lead with the answer/recommendation, then the evidence. Name people, assets, numbers and dates exactly as given; never invent figures, tenants, deals or quotes. If something is missing, say what is missing and who likely owns it. Plain executive English, short sentences. The user's own instructions (length, format, tone, "just the risks") override defaults.`;
 
 const MODE_SUFFIX: Record<AskMode, string> = {

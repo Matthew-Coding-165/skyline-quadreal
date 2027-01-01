@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const metadata = { title: "Privacy — QuadReal President AI" };
+export const metadata = { title: "Privacy — Skyline" };
 export default function PrivacyPage() {
   return (
     <main id="main" style={{ maxWidth: 780, margin: "0 auto", padding: "36px 18px 64px", lineHeight: 1.7 }}>

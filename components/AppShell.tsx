@@ -58,7 +58,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div style={{ display: "grid", gridTemplateColumns: "252px 1fr", minHeight: "100vh" }} className="shellgrid">
       <style>{`@media(max-width:860px){.shellgrid{grid-template-columns:1fr!important}.shellside{display:none!important}.shellbottom{display:flex!important}}`}</style>
       <aside className="shellside" style={{ background: "#fff", borderRight: "1px solid var(--line)", padding: 18, position: "sticky", top: 0, height: "100vh", overflowY: "auto" }} aria-label="Workspace">
-        <Link href="/app" aria-label="QuadReal President AI home"><BrandLogo /></Link>
+        <Link href="/app" aria-label="Skyline home"><BrandLogo /></Link>
         <nav style={{ display: "grid", gap: 4, marginTop: 22 }} aria-label="Primary">
           {CORE.map((i) => { const Icon = i.icon; return <Link key={i.href} href={i.href} style={linkCls(i.href)}><Icon size={19} />{i.label}</Link>; })}
         </nav>

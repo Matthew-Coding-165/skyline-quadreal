@@ -21,7 +21,7 @@ export const AI_PROVIDER: Provider = {
   id: "ai",
   name: "AI API key",
   auth: "API key · tested live before saving · stored server-side, never sent back to the browser",
-  blurb: "Powers Ask, Drafts and briefings. NVIDIA NIM free developer key is the default (same setup as MindWick); any OpenAI-compatible endpoint works, including Azure OpenAI.",
+  blurb: "Powers Ask, Drafts and briefings. NVIDIA NIM free developer key is the default (the default free developer key); any OpenAI-compatible endpoint works, including Azure OpenAI.",
   apis: [
     { name: "NVIDIA NIM (default)", scope: "nvapi-… key", blurb: "Free developer API · text model nvidia/nemotron-3-ultra-550b-a55b." },
     { name: "OpenAI-compatible / Azure OpenAI", scope: "API key + base URL + model", blurb: "Paste the endpoint and model used by your IT team." },
