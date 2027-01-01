@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: quadreal-president-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_URL
+        sync: false
+      - key: MICROSOFT_CLIENT_ID
+        sync: false
+      - key: MICROSOFT_CLIENT_SECRET
+        sync: false
+      - key: MICROSOFT_TENANT_ID
+        value: common
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: SETUP_TOKEN
+        sync: false
+      - key: QUADREAL_DATA_DIR
+        value: /app/data
+    disk:
+      name: quadreal-data
+      mountPath: /app/data
+      sizeGB: 1

@@ -1,0 +1,3 @@
+QuadReal President AI — the private executive briefing workspace for the President of QuadReal Property Group.
+Built in the MindWick AI pattern (connection-first gate, labelled sample preview, workspace tabs, PWA) but Microsoft-only: Microsoft Entra ID sign-in and Microsoft Graph (Outlook Mail, Calendar, OneDrive/SharePoint, Teams, To Do/Tasks, read-only) plus the user's own AI API key (NVIDIA NIM default, or any OpenAI-compatible/Azure endpoint). No Google services anywhere.
+Features: Today (one next decision + live Office), Ask (briefs, steps & owners, talking points, analysis), Drafts (Board/Investor/Internal polish), Decisions week planner, Focus blocks, Library, Connectors hub with 5-step Entra wizard, Settings with themes and data export/delete.
