@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Database, KeyRound, Palette, UserRound } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { AiSetupModal } from "./AiSetupModal";
 import { MicrosoftSetupModal } from "./MicrosoftSetupModal";
@@ -41,7 +42,7 @@ export function SettingsClient() {
     <main id="main">
       <h1 style={{ color: "var(--accent2)", marginTop: 0 }}>Settings</h1>
       {msg && <p className="okbox" role="status">{msg}</p>}
-      <Tabs label="Settings" value={tab} onChange={setTab} tabs={[{ id: "you", label: "You" }, { id: "look", label: "Look" }, { id: "usage", label: "Usage & keys" }, { id: "data", label: "Data" }]} />
+      <Tabs label="Settings" value={tab} onChange={setTab} tabs={[{ id: "you", label: "You", icon: <UserRound size={16} /> }, { id: "look", label: "Look", icon: <Palette size={16} /> }, { id: "usage", label: "Keys & usage", icon: <KeyRound size={16} /> }, { id: "data", label: "Data", icon: <Database size={16} /> }]} />
 
       <TabPanel id="you" active={tab === "you"} label="You">
         <div className="card">
@@ -54,7 +55,7 @@ export function SettingsClient() {
 
       <TabPanel id="look" active={tab === "look"} label="Look">
         <div className="card">
-          <p className="hint">QuadReal-based themes. One tap restyles buttons, highlights and the landing page.</p>
+          <p className="hint">Liquid-glass themes — one tap restyles the whole desk.</p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }} role="radiogroup" aria-label="Colour theme">
             {THEMES.map((t) => (
               <button key={t.id} type="button" role="radio" aria-checked={theme === t.id} onClick={() => { setTheme(t.id); applyTheme(t.id); }} className="btn ghost" style={{ borderColor: theme === t.id ? themeById(t.id).accent : undefined, borderWidth: theme === t.id ? 3 : 2 }}>

@@ -30,7 +30,7 @@ export function PlannerClient() {
   const patch = async (id: string, body: any) => { await fetch(`/api/tasks/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); reload(); };
 
   const Row = ({ t }: { t: Task }) => (
-    <li style={{ border: "1px solid var(--line)", borderRadius: 12, padding: 10, background: "#fff", marginBottom: 8 }}>
+    <li style={{ border: "1px solid var(--line)", borderRadius: 12, padding: 10, background: "rgba(255,255,255,.05)", marginBottom: 8 }}>
       <p style={{ margin: "0 0 4px", fontWeight: 700, fontSize: 14, textDecoration: t.status === "done" ? "line-through" : undefined, color: "var(--mut)" }}>{t.title}</p>
       {t.detail && <p className="hint" style={{ margin: "0 0 8px" }}>{t.detail}</p>}
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>

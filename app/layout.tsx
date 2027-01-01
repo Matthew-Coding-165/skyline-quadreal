@@ -14,16 +14,16 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website", images: ["/og.png"] },
   twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" },
+  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/icons/icon-192.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#1E3329", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#04060B", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('skyline_theme');if(t){var m={brass:['#B07D2B','#1E3329','#14231C'],ink:['#8C2F39','#232323','#141414'],harbour:['#0E6E6E','#173A3A','#0F2B2B'],midnight:['#4974FF','#173073','#0E2156']}[t];if(m){var r=document.documentElement.style;r.setProperty('--accent',m[0]);r.setProperty('--accent2',m[1]);r.setProperty('--deep',m[2]);}}}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('skyline_theme');if(t){var m={sapphire:['#5B8CFF','#A9C6FF','#060A18'],cyan:['#38BDF8','#A5E7FF','#04121C'],violet:['#8B7CFF','#C4B8FF','#0B0818'],azure:['#3B82F6','#93C5FD','#050B1A']}[t];if(m){var r=document.documentElement.style;r.setProperty('--accent',m[0]);r.setProperty('--accent2',m[1]);r.setProperty('--deep',m[2]);}}}catch(e){}` }} />
       </head>
       <body>
         <a className="skip" href="#main">Skip to main content</a>

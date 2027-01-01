@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
-import { PenLine } from "lucide-react";
+import { Landmark, Minimize2, PenLine, TrendingUp, Users } from "lucide-react";
 import { api, useApp } from "./AppProvider";
 
 const TONES = [
-  { id: "board", label: "Board" },
-  { id: "investor", label: "Investor" },
-  { id: "internal", label: "Internal" },
-  { id: "concise", label: "Concise" },
+  { id: "board", label: "Board", Icon: Landmark },
+  { id: "investor", label: "Investor", Icon: TrendingUp },
+  { id: "internal", label: "Internal", Icon: Users },
+  { id: "concise", label: "Concise", Icon: Minimize2 },
 ];
 
 export function DraftsClient() {
@@ -44,7 +44,7 @@ export function DraftsClient() {
       <h1 style={{ color: "var(--accent2)", marginTop: 0 }}>Drafts</h1>
       <p className="hint">Paste your own draft — a memo, remarks, a Board note — and get it back polished for the room it’s going to. Same facts, names and numbers; nothing invented. For your own words only. Auto-saved on this device; switching tabs won’t lose it.</p>
       <div role="radiogroup" aria-label="Tone" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "12px 0" }}>
-        {TONES.map((t) => <button key={t.id} type="button" role="radio" aria-checked={tone === t.id} className={`btn small ${tone === t.id ? "primary" : "ghost"}`} onClick={() => setTone(t.id)}>{t.label}</button>)}
+        {TONES.map((t) => { const Icon = t.Icon; return <button key={t.id} type="button" role="radio" aria-checked={tone === t.id} className={`btn small ${tone === t.id ? "primary" : "ghost"}`} onClick={() => setTone(t.id)}><Icon size={16} />{t.label}</button>; })}
       </div>
       <label className="field"><span>Your draft</span>
         <textarea className="inp" rows={9} value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste your draft here…" />

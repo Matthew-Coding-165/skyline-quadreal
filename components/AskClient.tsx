@@ -1,15 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { FileText, ListOrdered, MessagesSquare, ScanSearch, Sparkles } from "lucide-react";
 import { api, useApp } from "./AppProvider";
 import { Markdown } from "./Markdown";
 import type { AskMode } from "@/lib/types";
 
-const MODES: { id: AskMode; label: string; hint: string }[] = [
-  { id: "brief", label: "Brief me", hint: "One-page exec brief: situation, recommendation, risks, next decision." },
-  { id: "steps", label: "Steps & owners", hint: "Ordered next steps with the first action." },
-  { id: "talking", label: "Talking points", hint: "Lines you can say out loud, plus the likely challenge." },
-  { id: "analyse", label: "Analyse text", hint: "Paste a memo/email: facts, exposure, questions to ask." },
+const MODES: { id: AskMode; label: string; hint: string; Icon: typeof FileText }[] = [
+  { id: "brief", label: "Brief me", hint: "One-page exec brief: situation, recommendation, risks, next decision.", Icon: FileText },
+  { id: "steps", label: "Steps & owners", hint: "Ordered next steps with the first action.", Icon: ListOrdered },
+  { id: "talking", label: "Talking points", hint: "Lines you can say out loud, plus the likely challenge.", Icon: MessagesSquare },
+  { id: "analyse", label: "Analyse text", hint: "Paste a memo/email: facts, exposure, questions to ask.", Icon: ScanSearch },
 ];
 const STARTERS = ["Brief me on the Harbourfront refinancing decision", "Draft talking points for Investor Day opening remarks", "What should I decide at Investment Committee this week?", "Analyse this memo: paste findings, exposure and risks"];
 
@@ -39,9 +39,9 @@ export function AskClient() {
       <h1 style={{ color: "var(--accent2)", marginTop: 0 }}>Ask</h1>
       <p className="hint">Your words run the show: ask for a length, format or “just the risks” and the brief follows your instruction. With Microsoft 365 connected, recent mail/calendar/files are included as context. Saved to Library.</p>
       <div role="radiogroup" aria-label="Mode" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "14px 0" }}>
-        {MODES.map((m) => (
-          <button key={m.id} type="button" role="radio" aria-checked={mode === m.id} className={`btn small ${mode === m.id ? "primary" : "ghost"}`} onClick={() => setMode(m.id)}>{m.label}</button>
-        ))}
+        {MODES.map((m) => { const Icon = m.Icon; return (
+          <button key={m.id} type="button" role="radio" aria-checked={mode === m.id} className={`btn small ${mode === m.id ? "primary" : "ghost"}`} onClick={() => setMode(m.id)}><Icon size={16} />{m.label}</button>
+        ); })}
       </div>
       <p className="hint">{MODES.find((m) => m.id === mode)?.hint}</p>
       <label className="field"><span>Ask anything — a decision, a deal, a person, a document</span>

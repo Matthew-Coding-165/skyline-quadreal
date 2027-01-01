@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import { usePwaInstall } from "./usePwaInstall";
-import { InstallAppButton } from "./InstallAppButton";
 
 function detectDevice(): string {
   const ua = navigator.userAgent;
@@ -34,7 +33,6 @@ export function LandingCtas({ primaryLabel = "Open in your browser", dark = fals
       </div>
       {device && <p className="lp-device" role="status" style={dark ? { color: "rgba(247,242,233,.85)" } : undefined}>{device}</p>}
       <span id="install-fallback" style={{ display: "none" }} />
-      <InstallAppButton />
     </div>
   );
 }

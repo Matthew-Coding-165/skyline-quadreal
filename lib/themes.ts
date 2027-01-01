@@ -1,9 +1,9 @@
 export type Theme = { id: string; name: string; accent: string; accent2: string; deep: string };
 export const THEMES: Theme[] = [
-  { id: "brass", name: "Boardroom Brass", accent: "#B07D2B", accent2: "#1E3329", deep: "#14231C" },
-  { id: "ink", name: "Ink & Cream", accent: "#8C2F39", accent2: "#232323", deep: "#141414" },
-  { id: "harbour", name: "Harbour Slate", accent: "#0E6E6E", accent2: "#173A3A", deep: "#0F2B2B" },
-  { id: "midnight", name: "Midnight Line", accent: "#4974FF", accent2: "#173073", deep: "#0E2156" },
+  { id: "sapphire", name: "Liquid Sapphire", accent: "#5B8CFF", accent2: "#A9C6FF", deep: "#060A18" },
+  { id: "cyan", name: "Liquid Cyan", accent: "#38BDF8", accent2: "#A5E7FF", deep: "#04121C" },
+  { id: "violet", name: "Liquid Violet", accent: "#8B7CFF", accent2: "#C4B8FF", deep: "#0B0818" },
+  { id: "azure", name: "Midnight Azure", accent: "#3B82F6", accent2: "#93C5FD", deep: "#050B1A" },
 ];
 export const themeById = (id: string) => THEMES.find((t) => t.id === id) || THEMES[0];
 export function applyTheme(id: string) {
@@ -13,5 +13,5 @@ export function applyTheme(id: string) {
   try { localStorage.setItem("skyline_theme", id); } catch {}
 }
 export function storedTheme(): string {
-  try { return localStorage.getItem("skyline_theme") || localStorage.getItem("qrpresident_theme") || "brass"; } catch { return "brass"; }
+  try { return localStorage.getItem("skyline_theme") || "sapphire"; } catch { return "sapphire"; }
 }

@@ -51,32 +51,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const linkCls = (href: string) => ({
     display: "flex", alignItems: "center", gap: 10, padding: "11px 14px", borderRadius: 12, textDecoration: "none", fontWeight: 700, minHeight: 44,
-    color: pathname === href ? "#fff" : "var(--accent2)", background: pathname === href ? "var(--accent2)" : "transparent",
+    color: pathname === href ? "#fff" : "var(--mut)", background: pathname === href ? "var(--accent)" : "transparent", boxShadow: pathname === href ? "0 6px 18px rgba(59,111,224,.45), inset 0 1px 0 rgba(255,255,255,.4)" : undefined,
   } as React.CSSProperties);
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "252px 1fr", minHeight: "100vh" }} className="shellgrid">
+    <div style={{ display: "grid", gridTemplateColumns: "228px 1fr", minHeight: "100vh" }} className="shellgrid">
       <style>{`@media(max-width:860px){.shellgrid{grid-template-columns:1fr!important}.shellside{display:none!important}.shellbottom{display:flex!important}}`}</style>
-      <aside className="shellside" style={{ background: "#fff", borderRight: "1px solid var(--line)", padding: 18, position: "sticky", top: 0, height: "100vh", overflowY: "auto" }} aria-label="Workspace">
+      <aside className="shellside" style={{ background: "rgba(8,11,20,.45)", backdropFilter: "blur(22px) saturate(160%)", WebkitBackdropFilter: "blur(22px) saturate(160%)", borderRight: "1px solid rgba(255,255,255,.10)", padding: 16, position: "sticky", top: 0, height: "100vh", overflowY: "auto" }} aria-label="Workspace">
         <Link href="/app" aria-label="Skyline home"><BrandLogo /></Link>
         <nav style={{ display: "grid", gap: 4, marginTop: 22 }} aria-label="Primary">
           {CORE.map((i) => { const Icon = i.icon; return <Link key={i.href} href={i.href} style={linkCls(i.href)}><Icon size={19} />{i.label}</Link>; })}
         </nav>
-        <p className="hint" style={{ margin: "18px 4px 6px", fontWeight: 700 }}>Account</p>
+        
         <nav style={{ display: "grid", gap: 4 }} aria-label="Account">
           {EXTRA.map((i) => { const Icon = i.icon; return <Link key={i.href} href={i.href} style={linkCls(i.href)}><Icon size={19} />{i.label}</Link>; })}
         </nav>
         <div style={{ marginTop: 22, borderTop: "1px solid var(--line)", paddingTop: 14 }}>
-          <p style={{ margin: "0 0 2px", fontWeight: 700 }}>{user.name}</p>
-          <p className="hint" style={{ margin: "0 0 10px" }}>{user.title}</p>
+          <p style={{ margin: "0 0 8px", fontWeight: 700, fontSize: 14 }}>{user.name}</p>
           <a className="btn ghost small" href="/api/auth/logout"><LogOut size={16} /> Sign out</a>
         </div>
-        <p className="hint" style={{ marginTop: 16 }}>Microsoft 365 only · No Google services</p>
       </aside>
 
       <div>
-        <header style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 18px", background: "#fff", borderBottom: "1px solid var(--line)", position: "sticky", top: 0, zIndex: 5 }}>
-          <span className="shellside" style={{ display: "contents" }} />
+        <header style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 18px", background: "rgba(6,9,18,.5)", backdropFilter: "blur(20px) saturate(160%)", WebkitBackdropFilter: "blur(20px) saturate(160%)", borderBottom: "1px solid rgba(255,255,255,.10)", position: "sticky", top: 0, zIndex: 5 }}>
           <div style={{ marginRight: "auto", display: "flex", alignItems: "center", gap: 8 }}>
             <Briefcase size={18} color="var(--accent2)" />
             <strong style={{ color: "var(--accent2)" }}>President’s Workspace</strong>
@@ -89,7 +86,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span aria-hidden style={{ fontWeight: 800 }}>{initials(user.name)}</span>{menuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
             {menuOpen && (
-              <div role="menu" style={{ position: "absolute", right: 0, top: 48, background: "#fff", border: "1px solid var(--line)", borderRadius: 14, padding: 8, minWidth: 220, boxShadow: "0 14px 36px rgba(10,22,60,.18)" }}>
+              <div role="menu" style={{ position: "absolute", right: 0, top: 48, background: "rgba(12,17,30,.92)", backdropFilter: "blur(22px)", border: "1px solid rgba(255,255,255,.16)", borderRadius: 18, padding: 8, minWidth: 220, boxShadow: "0 20px 50px rgba(0,0,0,.55)" }}>
                 {[...EXTRA].map((i) => { const Icon = i.icon; return <Link key={i.href} role="menuitem" href={i.href} onClick={() => setMenuOpen(false)} style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 12px", borderRadius: 10, textDecoration: "none", fontWeight: 700, color: "var(--ink)", minHeight: 44 }}><Icon size={18} />{i.label}</Link>; })}
                 <a role="menuitem" href="/api/auth/logout" style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 12px", borderRadius: 10, textDecoration: "none", fontWeight: 700, color: "var(--ink)", minHeight: 44 }}><LogOut size={18} />Sign out</a>
               </div>
@@ -97,12 +94,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         {user.isDemo && (
-          <div role="status" style={{ background: "#fff3d6", color: "#7a5200", padding: "10px 18px", fontWeight: 700, borderBottom: "1px solid #ecd28a" }}>
+          <div role="status" style={{ background: "rgba(255,190,60,.14)", color: "#FFD28A", padding: "10px 18px", fontWeight: 700, borderBottom: "1px solid rgba(255,190,60,.3)" }}>
             Sample preview — not connected. Sample figures and mail are illustrative only; connect Microsoft 365 + an AI key for your real workspace. <a href="/app/connectors">Connect now</a>
           </div>
         )}
         <div style={{ padding: "22px 18px 90px", maxWidth: 1180, margin: "0 auto" }}>{children}</div>
-        <nav className="shellbottom" aria-label="Mobile" style={{ display: "none", position: "fixed", left: 0, right: 0, bottom: 0, background: "#fff", borderTop: "1px solid var(--line)", zIndex: 6, justifyContent: "space-around", padding: "6px 2px calc(6px + env(safe-area-inset-bottom))" }}>
+        <nav className="shellbottom" aria-label="Mobile" style={{ display: "none", position: "fixed", left: 0, right: 0, bottom: 0, background: "rgba(6,9,18,.75)", backdropFilter: "blur(20px)", borderTop: "1px solid rgba(255,255,255,.12)", zIndex: 6, justifyContent: "space-around", padding: "6px 2px calc(6px + env(safe-area-inset-bottom))" }}>
           {[CORE[0], CORE[1], CORE[2], CORE[3], CORE[5]].map((i) => { const Icon = i.icon; const active = pathname === i.href; return (
             <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, textDecoration: "none", fontSize: 11, fontWeight: 700, color: active ? "var(--accent2)" : "var(--mut)", padding: "6px 8px", minWidth: 52 }}>
               <Icon size={21} />{i.label}

@@ -1,6 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { CheckCircle2, KeyRound, Plug, RefreshCw } from "lucide-react";
+import { CalendarDays, CheckCircle2, Cpu, FolderOpen, KeyRound, ListChecks, Mail, Plug, RefreshCw, UserRound, Users } from "lucide-react";
+
+const API_ICONS: Record<string, typeof Mail> = {
+  "Outlook Mail": Mail, Calendar: CalendarDays, "OneDrive & SharePoint Files": FolderOpen,
+  "Microsoft To Do / Planner tasks": ListChecks, "Teams (profile)": Users, "Account (who you are)": UserRound,
+  "NVIDIA NIM (default)": Cpu, "OpenAI-compatible / Azure OpenAI": Cpu,
+};
 import { api, useApp } from "./AppProvider";
 import { AiSetupModal } from "./AiSetupModal";
 import { MicrosoftSetupModal } from "./MicrosoftSetupModal";
@@ -55,9 +61,9 @@ export function ConnectorsClient() {
         <p className="hint">{MICROSOFT_PROVIDER.blurb}</p>
         <p className="hint"><strong>Auth:</strong> {MICROSOFT_PROVIDER.auth}</p>
         <ul style={{ display: "grid", gap: 8 }}>
-          {MICROSOFT_PROVIDER.apis.map((a) => (
-            <li key={a.name}><strong>{a.name}</strong> <span className="tag">{a.scope}</span><div className="hint">{a.blurb}</div></li>
-          ))}
+          {MICROSOFT_PROVIDER.apis.map((a) => { const Icon = API_ICONS[a.name] || Plug; return (
+            <li key={a.name} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}><span aria-hidden style={{ color: "var(--accent)", background: "rgba(91,140,255,.14)", border: "1px solid rgba(140,170,255,.28)", borderRadius: 12, padding: 8, display: "inline-flex" }}><Icon size={18} /></span><span><strong>{a.name}</strong> <span className="tag">{a.scope}</span><div className="hint">{a.blurb}</div></span></li>
+          ); })}
         </ul>
         <label className="field"><span>Redirect URI (paste into Entra → Authentication → Web)</span>
           <input className="inp" readOnly value={redirectUri} onFocus={(e) => e.currentTarget.select()} autoCapitalize="off" autoCorrect="off" />
@@ -81,7 +87,7 @@ export function ConnectorsClient() {
         </summary>
         <p className="hint">{AI_PROVIDER.blurb}</p>
         <ul style={{ display: "grid", gap: 8 }}>
-          {AI_PROVIDER.apis.map((a) => <li key={a.name}><strong>{a.name}</strong> <span className="tag">{a.scope}</span><div className="hint">{a.blurb}</div></li>)}
+          {AI_PROVIDER.apis.map((a) => { const Icon = API_ICONS[a.name] || Cpu; return <li key={a.name} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}><span aria-hidden style={{ color: "var(--accent)", background: "rgba(91,140,255,.14)", border: "1px solid rgba(140,170,255,.28)", borderRadius: 12, padding: 8, display: "inline-flex" }}><Icon size={18} /></span><span><strong>{a.name}</strong> <span className="tag">{a.scope}</span><div className="hint">{a.blurb}</div></span></li>; })}
         </ul>
         {cfg?.aiConfigured ? <p className="hint">Active: <strong>{cfg.aiProviderLabel}</strong>{cfg.aiModel ? ` · ${cfg.aiModel}` : ""} · source: {cfg.aiKeySource}</p> : <p className="hint">No key connected yet — Ask and Drafts run in clearly-labelled demo mode until you add one.</p>}
         <button type="button" className="btn primary" onClick={() => setAiOpen(true)}>{cfg?.aiConfigured ? "Change AI key" : "Connect AI key (3 steps)"}</button>

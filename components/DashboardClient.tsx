@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, CalendarDays, FileText, Mail, RefreshCw } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, CalendarRange, Check, FileText, Mail, RefreshCw, Zap } from "lucide-react";
 import { api, useApp } from "./AppProvider";
 import { Tabs, TabPanel } from "./Tabs";
 import { prettyDate, todayKey } from "@/lib/format";
@@ -51,7 +51,7 @@ export function DashboardClient() {
       <p className="hint" style={{ marginTop: 0 }}>One clear next decision, then everything else. <Link href="/app/ask">Ask for a brief</Link> built on your Microsoft 365 context.</p>
       {err && <p className="errbox" role="alert">{err}</p>}
 
-      <Tabs label="Today views" value={tab} onChange={setTab} tabs={[{ id: "now", label: "Now" }, { id: "office", label: "Office (Microsoft 365)" }]} />
+      <Tabs label="Today views" value={tab} onChange={setTab} tabs={[{ id: "now", label: "Now", icon: <Zap size={16} /> }, { id: "office", label: "Office · Microsoft 365", icon: <Building2 size={16} /> }]} />
 
       <TabPanel id="now" active={tab === "now"} label="Now">
         {nowTask ? (
@@ -62,8 +62,8 @@ export function DashboardClient() {
             <p className="hint">Due {prettyDate(nowTask.dueDate)} · Status: {nowTask.status === "doing" ? "In progress" : "To decide"}</p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <Link className="btn primary" href={`/app/ask?q=${encodeURIComponent("Brief me on: " + nowTask.title)}`}>Brief me on this <ArrowRight size={17} /></Link>
-              <Link className="btn ghost" href="/app/decisions">Open Decisions</Link>
-              <button type="button" className="btn ghost" onClick={async () => { await fetch(`/api/tasks/${nowTask.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ status: "done" }) }); reload(); }}>Mark decided</button>
+              <Link className="btn ghost" href="/app/decisions"><CalendarRange size={17} /> Decisions</Link>
+              <button type="button" className="btn ghost" onClick={async () => { await fetch(`/api/tasks/${nowTask.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ status: "done" }) }); reload(); }}><Check size={17} /> Decided</button>
             </div>
           </section>
         ) : (

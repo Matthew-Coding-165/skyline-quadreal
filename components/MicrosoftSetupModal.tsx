@@ -64,7 +64,7 @@ export function MicrosoftSetupModal({ open, onClose, onDone, redirectUri }: { op
           <button type="button" className="btn primary" disabled={!clientId || !clientSecret || busy} onClick={save}>{busy ? "Checking with Microsoft…" : "Save & verify with Microsoft"}</button>
         </>
       )}
-      <div style={{ position: "sticky", bottom: 0, background: "#fff", paddingTop: 16, marginTop: 20, display: "flex", justifyContent: "space-between", gap: 10, borderTop: "1px solid var(--line)" }}>
+      <div style={{ position: "sticky", bottom: 0, background: "transparent", paddingTop: 16, marginTop: 20, display: "flex", justifyContent: "space-between", gap: 10, borderTop: "1px solid var(--line)" }}>
         <button type="button" className="btn ghost small" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button>
         <span className="hint">Step {step + 1} / 5</span>
         {step < 4 ? <button type="button" className="btn primary small" onClick={() => setStep(step + 1)}>Next</button> : <button type="button" className="btn ghost small" onClick={onClose}>Close</button>}

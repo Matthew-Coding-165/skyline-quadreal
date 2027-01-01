@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Search, Trash2 } from "lucide-react";
+import { Bookmark, FolderOpen, Search, Trash2 } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { Markdown } from "./Markdown";
 import { Tabs, TabPanel } from "./Tabs";
@@ -21,7 +21,7 @@ export function LibraryClient() {
   return (
     <main id="main">
       <h1 style={{ color: "var(--accent2)", marginTop: 0 }}>Library</h1>
-      <Tabs label="Library" value={tab} onChange={setTab} tabs={[{ id: "briefings", label: "Saved briefings" }, { id: "files", label: "Office files" }]} />
+      <Tabs label="Library" value={tab} onChange={setTab} tabs={[{ id: "briefings", label: "Saved briefings", icon: <Bookmark size={16} /> }, { id: "files", label: "Office files", icon: <FolderOpen size={16} /> }]} />
       <label className="field"><span>Search saved briefings</span>
         <span style={{ position: "relative", display: "block" }}><Search size={18} style={{ position: "absolute", left: 12, top: 14, color: "var(--mut)" }} />
         <input className="inp" style={{ paddingLeft: 40 }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search questions and answers…" /></span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BrandLogo } from "@/components/BrandLogo";
 import { LandingCtas } from "@/components/LandingCtas";
+import { CalendarRange, Home, PenLine, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Skyline — Read the skyline. Run the meeting. | QuadReal President's Desk",
@@ -15,11 +16,11 @@ const FAQS: [string, string][] = [
   ["Where do keys live?", "Server-side in the app’s data store (or env vars). Keys are never sent back to the browser. Disconnecting Microsoft clears the token; Settings → Data can export or delete everything."],
 ];
 
-const INDEX: [string, string, string][] = [
-  ["Today", "The front page of your desk", "One next decision at the top, Up next below it — then your live Office (Outlook · Calendar · OneDrive) one tab away."],
-  ["Ask", "Briefs in your voice", "Brief me, steps & owners, talking points, or document analysis — with your Microsoft 365 context included automatically. Saved to Library."],
-  ["Drafts", "Remarks, polished", "Paste your own draft and get it back Board-, Investor- or Internal-ready. Same facts, names and numbers; nothing invented."],
-  ["Decisions", "The week, ruled", "Seven day columns plus an undated inbox: To decide → In progress → Decided. Focus blocks keep thinking time protected."],
+const INDEX: { name: string; head: string; body: string; Icon: typeof Home }[] = [
+  { name: "Today", head: "The front page of your desk", body: "One next decision at the top, Up next below it — then your live Office (Outlook · Calendar · OneDrive) one tab away.", Icon: Home },
+  { name: "Ask", head: "Briefs in your voice", body: "Brief me, steps & owners, talking points, or document analysis — with your Microsoft 365 context included automatically. Saved to Library.", Icon: Sparkles },
+  { name: "Drafts", head: "Remarks, polished", body: "Paste your own draft and get it back Board-, Investor- or Internal-ready. Same facts, names and numbers; nothing invented.", Icon: PenLine },
+  { name: "Decisions", head: "The week, ruled", body: "Seven day columns plus an undated inbox: To decide → In progress → Decided. Focus blocks keep thinking time protected.", Icon: CalendarRange },
 ];
 
 export default function LandingPage() {
@@ -64,10 +65,10 @@ export default function LandingPage() {
 
         <nav className="lp-index" id="index" aria-label="The desk">
           <ol>
-            {INDEX.map(([name, head, body], i) => (
+            {INDEX.map(({ name, head, body, Icon }, i) => (
               <li key={name}>
                 <span className="no" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                <h2>{name} <span style={{ color: "var(--accent)", fontSize: 16, fontStyle: "italic" }}>— {head}</span></h2>
+                <h2><Icon size={22} aria-hidden />{name} <span style={{ color: "var(--accent)", fontSize: 15, fontWeight: 600 }}>— {head}</span></h2>
                 <p>{body}</p>
               </li>
             ))}
